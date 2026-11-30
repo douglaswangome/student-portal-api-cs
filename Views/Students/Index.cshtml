@@ -1,0 +1,131 @@
+@model StudentListViewModel
+@{
+    ViewData["Title"] = "Students";
+}
+
+<div class="page-head">
+    <div>
+        <h1 class="page-title">Students</h1>
+        @if (Model.ErrorMessage is null)
+        {
+            <p class="page-sub">
+                <span class="tnum">@Model.Total.ToString("N0")</span>
+                @if (string.IsNullOrEmpty(Model.Query))
+                {
+                    <text>active students in Business Central</text>
+                }
+                else
+                {
+                    <text>@(Model.Total == 1 ? "student matches" : "students match") &ldquo;@Model.Query&rdquo;</text>
+                }
+            </p>
+        }
+    </div>
+    <a class="btn btn-primary" asp-action="Create">+ Register student</a>
+</div>
+
+@* A search form is just a GET form: pressing Search loads /Students?q=... *@
+<form method="get" asp-action="Index" class="search-form" role="search">
+    <input type="hidden" name="pageSize" value="@Model.PageSize" />
+    <div class="search-field">
+        <input id="search" name="q" value="@Model.Query" class="form-control form-control-lg" autocomplete="off"
+               placeholder="Search by name, student number, ID, phone or email" aria-label="Search students" />
+        <span class="search-hint-key" aria-hidden="true">/</span>
+    </div>
+    <button class="btn btn-primary btn-lg" type="submit">Search</button>
+    @if (!string.IsNullOrEmpty(Model.Query))
+    {
+        <a class="btn btn-outline-secondary btn-lg" asp-action="Index">Clear</a>
+    }
+</form>
+<p class="field-hint">@Model.Hint</p>
+
+@if (Model.ErrorMessage is not null)
+{
+    <div class="alert alert-danger" role="alert">
+        <strong>Couldn't load students.</strong> @Model.ErrorMessage
+        <div class="mt-2"><a class="btn btn-sm btn-outline-danger" href="@Context.Request.Path@Context.Request.QueryString">Try again</a></div>
+    </div>
+}
+else if (Model.Items.Count == 0)
+{
+    <div class="state-box">
+        <h2 class="h5">@(string.IsNullOrEmpty(Model.Query) ? "No students yet" : $"No students match “{Model.Query}”")</h2>
+        <p class="text-muted">
+            @(string.IsNullOrEmpty(Model.Query)
+                ? "Register the first student to see them here."
+                : "Search looks at student number, name, ID number, phone and email. Try fewer letters, or part of a number.")
+        </p>
+        @if (string.IsNullOrEmpty(Model.Query))
+        {
+            <a class="btn btn-primary" asp-action="Create">Register student</a>
+        }
+        else
+        {
+            <a class="btn btn-outline-secondary" asp-action="Index">Clear search</a>
+        }
+    </div>
+}
+else
+{
+    <div class="panel table-responsive">
+        <table class="table student-table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th scope="col">Student</th>
+                    <th scope="col" class="hide-narrow">Student no.</th>
+                    <th scope="col" class="hide-narrow">Phone</th>
+                    <th scope="col" class="hide-narrow">Registered</th>
+                    <th scope="col">Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var s in Model.Items)
+                {
+                    <tr class="student-row" data-href="@Url.Action("Details", new { no = s.StudentNo })">
+                        <td>
+                            <div class="student-cell">
+                                <span class="avatar" aria-hidden="true">@(string.Concat((s.FullName ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(p => char.ToUpperInvariant(p[0]))))</span>
+                                <div class="min-w-0">
+                                    <a class="student-link" asp-action="Details" asp-route-no="@s.StudentNo">@StudentDisplay.Highlight(s.FullName, Model.Query)</a>
+                                    <div class="student-sub text-truncate">@StudentDisplay.Highlight(string.IsNullOrEmpty(s.Email) ? (string.IsNullOrEmpty(s.UniversityEmail) ? "No email on file" : s.UniversityEmail) : s.Email, Model.Query)</div>
+                                    <div class="student-sub show-narrow tnum">@s.StudentNo</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="hide-narrow mono">@StudentDisplay.Highlight(s.StudentNo, Model.Query)</td>
+                        <td class="hide-narrow">@(string.IsNullOrEmpty(s.Phone) ? "—" : StudentDisplay.Highlight(s.Phone, Model.Query))</td>
+                        <td class="hide-narrow">@StudentDisplay.Date(s.DateRegistered)</td>
+                        <td>
+                            @if (!string.IsNullOrEmpty(s.Status))
+                            {
+                                <span class="status @StudentDisplay.StatusClass(s.Status)">@s.Status</span>
+                            }
+                            else
+                            {
+                                <span class="text-muted">—</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="list-footer">
+        <span class="tnum text-muted">Showing @Model.FirstShown–@Model.LastShown of @Model.Total.ToString("N0")</span>
+        <div class="d-flex align-items-center gap-3">
+            <form method="get" asp-action="Index" class="page-size-form">
+                <input type="hidden" name="q" value="@Model.Query" />
+                <label class="visually-hidden" for="pageSize">Rows per page</label>
+                <select id="pageSize" name="pageSize" class="form-select form-select-sm" data-autosubmit>
+                    @foreach (var size in new[] { 10, 25, 50, 100 })
+                    {
+                        <option value="@size" selected="@(size == Model.PageSize)">@size / page</option>
+                    }
+                </select>
+            </form>
+            <partial name="_Pager" model="new PagerModel(Model.Page, Model.TotalPages, Model.Query, Model.PageSize)" />
+        </div>
+    </div>
+}

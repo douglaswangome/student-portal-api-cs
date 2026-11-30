@@ -1,0 +1,218 @@
+/* =====================================================================
+   Student Registry. A registrar's counter: ink-blue header, warm paper
+   background, and one brass accent used only for highlights and the
+   "registered" moment. Bootstrap does the layout; this file sets the look.
+   ===================================================================== */
+
+:root {
+    --ink-9: #0f2f35;
+    --ink-7: #235a60;
+    --ink-6: #2d6a71;
+    --ink-1: #cfe3e5;
+    --paper: #f5f2eb;
+    --surface: #fffdf8;
+    --surface-hover: #f0ece0;
+    --line: #e2dccd;
+    --text: #14262b;
+    --text-dim: #54666a;
+    --brass: #e5a81e;
+    --brass-soft: rgba(229, 168, 30, 0.3);
+    --danger: #b42318;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+    /* Tell Bootstrap about our colours. */
+    --bs-body-bg: var(--paper);
+    --bs-body-color: var(--text);
+    --bs-secondary-color: var(--text-dim);
+    --bs-border-color: var(--line);
+    --bs-link-color: var(--ink-7);
+    --bs-link-hover-color: var(--ink-9);
+    --bs-body-font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html { -webkit-font-smoothing: antialiased; }
+body { background: var(--paper); color: var(--text); }
+::selection { background: var(--brass-soft); }
+:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+.tnum { font-variant-numeric: tabular-nums; }
+.mono { font-family: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace; }
+.min-w-0 { min-width: 0; }
+.text-muted { color: var(--text-dim) !important; }
+
+mark {
+    background: var(--brass-soft);
+    color: inherit;
+    padding: 0 1px;
+    border-radius: 2px;
+    box-shadow: inset 0 -2px 0 var(--brass);
+}
+
+/* ---- Buttons ---------------------------------------------------------- */
+.btn { font-weight: 600; border-radius: 6px; }
+.btn-primary {
+    --bs-btn-bg: var(--ink-7);
+    --bs-btn-border-color: var(--ink-7);
+    --bs-btn-hover-bg: var(--ink-9);
+    --bs-btn-hover-border-color: var(--ink-9);
+    --bs-btn-active-bg: var(--ink-9);
+    --bs-btn-active-border-color: var(--ink-9);
+    --bs-btn-disabled-bg: var(--ink-6);
+    --bs-btn-disabled-border-color: var(--ink-6);
+}
+.btn-outline-secondary {
+    --bs-btn-color: var(--text);
+    --bs-btn-border-color: #cfc8b6;
+    --bs-btn-hover-bg: var(--surface-hover);
+    --bs-btn-hover-color: var(--text);
+    --bs-btn-hover-border-color: #b9b19c;
+    --bs-btn-active-bg: var(--surface-hover);
+    --bs-btn-active-color: var(--text);
+}
+
+/* ---- Header ----------------------------------------------------------- */
+.app-header {
+    background: var(--ink-9);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    padding: 10px 0;
+}
+.brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: #f3efe4; }
+.brand:hover { color: #fff; }
+.brand-mark {
+    width: 32px; height: 32px; border-radius: 6px; display: grid; place-items: center;
+    background: var(--brass); color: #1a2a2d; flex: none;
+}
+.brand-name { display: block; font-weight: 700; letter-spacing: -0.01em; line-height: 1.1; }
+.brand-sub { display: block; font-size: 0.75rem; color: rgba(243, 239, 228, 0.68); line-height: 1.2; }
+
+/* ---- Page furniture --------------------------------------------------- */
+.page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+.page-title { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
+.page-sub { color: var(--text-dim); font-size: 0.875rem; margin: 4px 0 0; }
+.back-link { display: inline-block; margin-bottom: 14px; color: var(--ink-7); text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+.back-link:hover { text-decoration: underline; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.state-box { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 48px 24px; text-align: center; max-width: 640px; margin: 24px auto; }
+.alert { border-radius: 8px; }
+
+/* ---- Search ------------------------------------------------------------ */
+.search-form { display: flex; gap: 8px; flex-wrap: wrap; }
+.search-field { position: relative; flex: 1 1 320px; }
+.search-field .form-control { padding-right: 44px; }
+.search-hint-key {
+    position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+    font-size: 0.75rem; color: var(--text-dim); border: 1px solid var(--line); border-radius: 4px; padding: 0 6px; background: var(--surface);
+    pointer-events: none;
+}
+.field-hint { min-height: 1.25rem; font-size: 0.8125rem; color: var(--text-dim); margin: 6px 2px 14px; }
+.form-control, .form-select { border-color: #cfc8b6; background-color: var(--surface); }
+.form-control:focus, .form-select:focus { border-color: var(--ink-6); box-shadow: 0 0 0 3px rgba(45, 106, 113, 0.18); }
+
+/* ---- Student table ----------------------------------------------------- */
+.student-table { --bs-table-bg: transparent; margin: 0; }
+.student-table th {
+    font-size: 0.75rem; font-weight: 600; color: var(--text-dim);
+    background: color-mix(in srgb, var(--surface-hover) 55%, transparent);
+    padding: 10px 16px; border-bottom: 1px solid var(--line);
+}
+.student-table td { padding: 10px 16px; font-size: 0.875rem; font-variant-numeric: tabular-nums; border-color: var(--line); }
+.student-row { cursor: pointer; transition: background-color 140ms var(--ease-out); }
+.student-row:hover, .student-row:focus-within { background: var(--surface-hover); }
+.student-cell { display: flex; align-items: center; gap: 12px; }
+.student-link { color: inherit; font-weight: 600; text-decoration: none; }
+.student-link:hover { text-decoration: underline; text-decoration-color: var(--brass); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.student-sub { font-size: 0.75rem; color: var(--text-dim); }
+.avatar {
+    width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; flex: none;
+    font-size: 0.75rem; font-weight: 700; background: var(--ink-1); color: var(--ink-9);
+}
+.avatar-lg { width: 72px; height: 72px; border-radius: 10px; font-size: 1.5rem; background: var(--brass); color: #1a2a2d; }
+.show-narrow { display: none; }
+
+.status { display: inline-block; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; padding: 2px 10px; border-radius: 999px; white-space: nowrap; }
+.status-current { background: #d6f2de; color: #17612e; }
+.status-registering { background: #fbe9b8; color: #7a4f00; }
+.status-alumni { background: #e6dcfa; color: #4b2a96; }
+.status-stopped { background: #fbd9d6; color: #8a1f17; }
+.status-other { background: #e5e7e8; color: #3d4a4d; }
+.status-on-dark { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25); }
+
+.list-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 16px; font-size: 0.875rem; }
+.page-size-form .form-select { width: auto; }
+.pagination { --bs-pagination-active-bg: var(--ink-7); --bs-pagination-active-border-color: var(--ink-7); --bs-pagination-color: var(--ink-7); --bs-pagination-hover-color: var(--ink-9); --bs-pagination-bg: var(--surface); --bs-pagination-border-color: var(--line); }
+
+/* ---- Forms -------------------------------------------------------------- */
+.form-page { max-width: 760px; }
+.form-label { font-weight: 600; font-size: 0.875rem; margin-bottom: 4px; }
+.req { color: var(--danger); }
+.form-section { font-size: 0.8125rem; font-weight: 700; color: var(--text-dim); margin: 28px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+.field-error { display: block; margin-top: 4px; font-size: 0.8125rem; color: var(--danger); }
+.field-error:empty { display: none; }
+.input-validation-error { border-color: var(--danger) !important; }
+.form-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); }
+
+/* ---- ID card (student details) ------------------------------------------- */
+.idcard {
+    position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    padding: 28px 32px; margin-bottom: 20px; border-radius: 10px; background: var(--ink-9); color: #f3efe4;
+    border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 14px 28px -16px rgba(6, 24, 28, 0.55);
+}
+.idcard-main { position: relative; display: flex; align-items: center; gap: 20px; min-width: 0; }
+.idcard-name { color: #f6f2e7; font-size: 1.375rem; font-weight: 700; letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
+.idcard-no { color: #f3d58a; font-size: 1.0625rem; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; }
+.idcard-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 10px; font-size: 0.8125rem; color: rgba(243, 239, 228, 0.72); }
+.idcard-actions { position: relative; flex: none; }
+.idcard-sweep {
+    position: absolute; inset: 0; pointer-events: none; transform: translateX(-130%);
+    background: linear-gradient(100deg, transparent 44%, rgba(255, 255, 255, 0.14) 50%, transparent 56%);
+}
+.idcard-seal { position: absolute; top: 50%; right: 140px; width: 84px; height: 84px; margin-top: -42px; pointer-events: none; opacity: 0; }
+.seal-ring { stroke: #e5a81e; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.seal-check { stroke: #f3d58a; stroke-dasharray: 1; stroke-dashoffset: 1; }
+
+/* The registration moment: plays once, only on the page you land on after registering. */
+.idcard-new .idcard-no { animation: number-write 0.7s var(--ease-out) both; }
+.idcard-new .idcard-sweep { animation: sweep 0.95s ease-in-out 0.35s both; }
+.idcard-new .idcard-seal { animation: seal-life 2.9s ease both; }
+.idcard-new .seal-ring { animation: draw 0.8s ease-in-out 0.2s forwards; }
+.idcard-new .seal-check { animation: draw 0.35s ease-out 0.8s forwards; }
+
+@keyframes number-write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes sweep { from { transform: translateX(-130%); } to { transform: translateX(130%); } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes seal-life {
+    0% { opacity: 0; transform: scale(0.86); }
+    10% { opacity: 1; transform: scale(1); }
+    80% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+/* ---- Detail sections ------------------------------------------------------ */
+.detail-section { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 16px 32px; padding: 24px 28px; }
+.detail-section + .detail-section { border-top: 1px solid var(--line); }
+.detail-title { font-size: 1rem; font-weight: 600; margin: 0; }
+.detail-hint { font-size: 0.875rem; color: var(--text-dim); margin: 2px 0 0; }
+.detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px 28px; align-content: start; }
+.detail-label { font-size: 0.75rem; font-weight: 600; color: var(--text-dim); margin-bottom: 2px; }
+.detail-value { font-variant-numeric: tabular-nums; overflow-wrap: break-word; }
+
+/* ---- Small screens ----------------------------------------------------------- */
+@media (max-width: 760px) {
+    .hide-narrow { display: none; }
+    .show-narrow { display: block; }
+    .student-table th, .student-table td { padding: 10px 12px; }
+    /* Let the student cell shrink (long emails get "..."), so the status badge always fits. */
+    .student-table td:first-child { max-width: calc(100vw - 150px); }
+    .student-sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .detail-section { grid-template-columns: 1fr; gap: 12px; padding: 20px; }
+    .idcard { flex-direction: column; align-items: flex-start; padding: 22px; }
+    .idcard-seal { right: 16px; top: 16px; margin-top: 0; }
+}
+
+/* ---- Reduced motion: no movement, the same message ---------------------------- */
+@media (prefers-reduced-motion: reduce) {
+    .student-row { transition: none; }
+    .idcard-new .idcard-no, .idcard-new .idcard-sweep { animation: none; }
+    .seal-ring, .seal-check { stroke-dashoffset: 0 !important; animation: none !important; }
+    .idcard-new .idcard-seal { animation: seal-fade 2s ease both; }
+    @keyframes seal-fade { 0% { opacity: 0; } 15% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; } }
+}

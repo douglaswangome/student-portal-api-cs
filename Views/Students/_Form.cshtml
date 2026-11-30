@@ -1,0 +1,94 @@
+@model StudentFormModel
+@{
+    var nationalities = ViewData["Nationalities"] as IEnumerable<SelectListItem> ?? [];
+    var counties = ViewData["Counties"] as IEnumerable<SelectListItem> ?? [];
+}
+
+@* These two hidden inputs travel with the form. On Register they are empty. *@
+<input type="hidden" asp-for="StudentNo" />
+<input type="hidden" asp-for="Version" />
+
+<h2 class="form-section">Identity</h2>
+<div class="row g-3">
+    <div class="col-sm-6">
+        <label asp-for="FirstName" class="form-label">First name <span class="req" aria-hidden="true">*</span></label>
+        <input asp-for="FirstName" class="form-control" autocomplete="given-name" />
+        <span asp-validation-for="FirstName" class="field-error"></span>
+    </div>
+    <div class="col-sm-6">
+        <label asp-for="MiddleName" class="form-label"></label>
+        <input asp-for="MiddleName" class="form-control" />
+        <span asp-validation-for="MiddleName" class="field-error"></span>
+    </div>
+    <div class="col-12">
+        <label asp-for="LastName" class="form-label">Last name <span class="req" aria-hidden="true">*</span></label>
+        <input asp-for="LastName" class="form-control" autocomplete="family-name" />
+        <span asp-validation-for="LastName" class="field-error"></span>
+    </div>
+    <div class="col-12">
+        <span class="form-label d-block" id="gender-label">Gender <span class="req" aria-hidden="true">*</span></span>
+        <div class="d-flex gap-4" role="radiogroup" aria-labelledby="gender-label">
+            <div class="form-check">
+                <input asp-for="Gender" type="radio" value="Male" class="form-check-input" id="gender-male" />
+                <label class="form-check-label" for="gender-male">Male</label>
+            </div>
+            <div class="form-check">
+                <input asp-for="Gender" type="radio" value="Female" class="form-check-input" id="gender-female" />
+                <label class="form-check-label" for="gender-female">Female</label>
+            </div>
+        </div>
+        <span asp-validation-for="Gender" class="field-error"></span>
+    </div>
+    <div class="col-sm-6">
+        <label asp-for="DateOfBirth" class="form-label">Date of birth <span class="req" aria-hidden="true">*</span></label>
+        <input asp-for="DateOfBirth" class="form-control" max="@DateTime.Today.ToString("yyyy-MM-dd")" />
+        <span asp-validation-for="DateOfBirth" class="field-error"></span>
+    </div>
+    <div class="col-sm-6">
+        <label asp-for="IdNumber" class="form-label">ID number <span class="req" aria-hidden="true">*</span></label>
+        <input asp-for="IdNumber" class="form-control" />
+        <span asp-validation-for="IdNumber" class="field-error"></span>
+    </div>
+</div>
+
+<h2 class="form-section">Origin</h2>
+<div class="row g-3">
+    <div class="col-sm-6">
+        <label asp-for="Nationality" class="form-label"></label>
+        <select asp-for="Nationality" asp-items="nationalities" class="form-select">
+            <option value="">Select…</option>
+        </select>
+        <span asp-validation-for="Nationality" class="field-error"></span>
+    </div>
+    <div class="col-sm-6">
+        <label asp-for="County" class="form-label"></label>
+        <select asp-for="County" asp-items="counties" class="form-select">
+            <option value="">Select…</option>
+        </select>
+        <span asp-validation-for="County" class="field-error"></span>
+    </div>
+</div>
+
+<h2 class="form-section">Contact</h2>
+<div class="row g-3">
+    <div class="col-sm-6">
+        <label asp-for="Phone" class="form-label">Phone <span class="req" aria-hidden="true">*</span></label>
+        <input asp-for="Phone" class="form-control" placeholder="0712345678" inputmode="tel" autocomplete="tel" />
+        <span asp-validation-for="Phone" class="field-error"></span>
+    </div>
+    <div class="col-sm-6">
+        <label asp-for="AlternatePhone" class="form-label"></label>
+        <input asp-for="AlternatePhone" class="form-control" inputmode="tel" />
+        <span asp-validation-for="AlternatePhone" class="field-error"></span>
+    </div>
+    <div class="col-12">
+        <label asp-for="Email" class="form-label"></label>
+        <input asp-for="Email" class="form-control" type="email" autocomplete="email" />
+        <span asp-validation-for="Email" class="field-error"></span>
+    </div>
+    <div class="col-12">
+        <label asp-for="PostalAddress" class="form-label"></label>
+        <input asp-for="PostalAddress" class="form-control" autocomplete="street-address" />
+        <span asp-validation-for="PostalAddress" class="field-error"></span>
+    </div>
+</div>

@@ -1,0 +1,118 @@
+@model StudentDetailsViewModel
+@{
+    var s = Model.Student;
+    ViewData["Title"] = s.FullName;
+    var age = StudentDisplay.AgeYears(s.DateOfBirth);
+
+    // A tiny helper that prints one "label / value" pair, or "Not provided" when empty.
+    void Field(string label, string? value)
+    {
+        <div class="detail-field">
+            <div class="detail-label">@label</div>
+            <div class="detail-value">@if (string.IsNullOrWhiteSpace(value)) { <span class="text-muted">Not provided</span> } else { @value }</div>
+        </div>
+    }
+}
+
+<a class="back-link" asp-action="Index">&larr; Back to students</a>
+
+@if (TempData["Success"] is string success)
+{
+    <div class="alert alert-success" role="status">@success</div>
+}
+@if (TempData["Info"] is string info)
+{
+    <div class="alert alert-secondary" role="status">@info</div>
+}
+@if (TempData["Error"] is string error)
+{
+    <div class="alert alert-danger" role="alert">@error</div>
+}
+
+<div class="idcard @(Model.JustRegistered ? "idcard-new" : "")">
+    <div class="idcard-sweep" aria-hidden="true"></div>
+    <div class="idcard-main">
+        <span class="avatar avatar-lg" aria-hidden="true">@(string.Concat((s.FullName ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(p => char.ToUpperInvariant(p[0]))))</span>
+        <div class="min-w-0">
+            <h1 class="idcard-name">@s.FullName</h1>
+            <div class="idcard-no mono">@s.StudentNo</div>
+            <div class="idcard-meta">
+                @if (!string.IsNullOrEmpty(s.Status))
+                {
+                    <span class="status status-on-dark @StudentDisplay.StatusClass(s.Status)">@s.Status</span>
+                }
+                <span>Registered @StudentDisplay.Date(s.DateRegistered)</span>
+            </div>
+        </div>
+    </div>
+    <div class="idcard-actions">
+        <a class="btn btn-light" asp-action="Edit" asp-route-no="@s.StudentNo">Edit</a>
+    </div>
+
+    @if (Model.JustRegistered)
+    {
+        @* Drawn with CSS only: the ring and the tick "write themselves" once, then fade. *@
+        <svg class="idcard-seal" viewBox="0 0 88 88" aria-hidden="true" fill="none">
+            <circle class="seal-ring" cx="44" cy="44" r="38" stroke-width="3" stroke-linecap="round" pathLength="1" />
+            <path class="seal-check" d="M27 45 L39 57 L62 32" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" pathLength="1" />
+        </svg>
+    }
+</div>
+
+<div class="panel">
+    <section class="detail-section">
+        <div>
+            <h2 class="detail-title">Personal details</h2>
+            <p class="detail-hint">Who the student is, as recorded at registration.</p>
+        </div>
+        <div class="detail-grid">
+            @{ Field("Full name", s.FullName); }
+            @{ Field("Gender", s.Gender); }
+            @{ Field("Date of birth", string.IsNullOrEmpty(s.DateOfBirth) ? null : $"{StudentDisplay.Date(s.DateOfBirth)}{(age is null ? "" : $" · {age} years")}"); }
+            @{ Field("ID number", s.IdNumber); }
+            @{ Field("Nationality", string.IsNullOrEmpty(s.NationalityName) ? s.Nationality : s.NationalityName); }
+            @{ Field("County", string.IsNullOrEmpty(s.CountyName) ? s.County : s.CountyName); }
+        </div>
+    </section>
+
+    <section class="detail-section">
+        <div>
+            <h2 class="detail-title">Contact</h2>
+            <p class="detail-hint">Where the registry can reach the student.</p>
+        </div>
+        <div class="detail-grid">
+            @{ Field("Phone", s.Phone); }
+            @{ Field("Alternate phone", s.AlternatePhone); }
+            @{ Field("Email", s.Email); }
+            @{ Field("University email", s.UniversityEmail); }
+            @{ Field("Postal address", s.PostalAddress); }
+        </div>
+    </section>
+
+    <section class="detail-section">
+        <div>
+            <h2 class="detail-title">Fee statement</h2>
+            <p class="detail-hint">Built live in Business Central. Leave the dates empty for the full history.</p>
+        </div>
+        <div>
+            @* A plain GET form. "Download" saves the PDF; "Open in new tab" asks for inline=true and opens a new tab. *@
+            <form method="get" asp-action="FeeStatement">
+                <input type="hidden" name="no" value="@s.StudentNo" />
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        <label for="fromDate" class="form-label">From</label>
+                        <input type="date" id="fromDate" name="fromDate" class="form-control" />
+                    </div>
+                    <div class="col-sm-6">
+                        <label for="toDate" class="form-label">To</label>
+                        <input type="date" id="toDate" name="toDate" class="form-control" />
+                    </div>
+                </div>
+                <div class="d-flex flex-wrap gap-2 mt-3">
+                    <button type="submit" class="btn btn-primary">Download PDF</button>
+                    <button type="submit" name="inline" value="true" formtarget="_blank" class="btn btn-outline-secondary">Open in new tab</button>
+                </div>
+            </form>
+        </div>
+    </section>
+</div>

@@ -1,0 +1,10 @@
+@model string
+@{
+    ViewData["Title"] = "Business Central unavailable";
+}
+
+<div class="state-box">
+    <h1 class="h4">We couldn't reach the student system</h1>
+    <p class="text-muted">@Model</p>
+    <a class="btn btn-primary" asp-controller="Students" asp-action="Index">Back to students</a>
+</div>

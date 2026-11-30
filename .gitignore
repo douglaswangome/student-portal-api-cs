@@ -1,0 +1,82 @@
+# Build outputs
+bin/
+obj/
+
+# User secrets (contains passwords, connection strings, API keys)
+# The actual secrets.json lives outside the repo at:
+#   Windows: %APPDATA%\Microsoft\UserSecrets\<UserSecretsId>\secrets.json
+#   Linux/macOS: ~/.microsoft/usersecrets/<UserSecretsId>/secrets.json
+# Never commit this folder if it somehow appears in the project.
+secrets.json
+
+# Visual Studio / VS Code / Rider
+.vs/
+*.suo
+*.user
+*.sln.docstates
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.swp
+*.swo
+
+# NuGet
+packages/
+*.nupkg
+*.snupkg
+
+# Dotnet tool manifest (local tools)
+**/dotnet-tools.json
+
+# Test results
+TestResults/
+*.trx
+*.coverage
+*.cobertura.xml
+
+# Code coverage
+coverage/
+*.lcov
+
+# Publish outputs
+publish/
+*.pfx
+*.publishsettings
+
+# Azure / Cloud
+*.azurePubxml
+*.pubxml
+
+# Docker
+docker-compose.override.yml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Local environment files (if any)
+*.local.env
+.env.local
+
+# BenchmarkDotNet artifacts
+BenchmarkDotNet.Artifacts/
+
+# ReSharper / Rider
+_ReSharper*/
+*.dotSettings
+*.dotSettings.user
+
+# StyleCop
+StyleCopReport.xml
+
+# IntelliTrace
+*.iTrace
+
+# Web compiler
+wwwroot/lib/   # managed by LibMan; restore via `dotnet tool restore && libman restore`

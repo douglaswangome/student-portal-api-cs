@@ -1,0 +1,25 @@
+@model StudentFormModel
+@{
+    ViewData["Title"] = "Register a student";
+}
+
+<div class="form-page">
+    <a class="back-link" asp-action="Index">&larr; Back to students</a>
+    <h1 class="page-title">Register a new student</h1>
+
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+    @* The form posts to Create (POST). asp-action builds the URL; the anti-forgery token is added automatically. *@
+    <form method="post" asp-action="Create" novalidate>
+        <partial name="_Form" model="Model" />
+
+        <div class="form-actions">
+            <a class="btn btn-outline-secondary" asp-action="Index">Cancel</a>
+            <button type="submit" class="btn btn-primary">Register student</button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
